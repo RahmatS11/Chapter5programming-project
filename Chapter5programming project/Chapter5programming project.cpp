@@ -1,38 +1,38 @@
 #include <iostream>
+#include <fstream>
+#include <string>
 using namespace std;
 
 int main() {
-    double startOrganisms, dailyIncrease, days;
-
-    cout << "Enter the starting number of organisms (min 2): ";
-    cin >> startOrganisms;
-    while (startOrganisms < 2) {
-        cout << "Invalid. Enter 2 or more: ";
-        cin >> startOrganisms;
+    ifstream inputFile("LineUp.txt");
+    if (!inputFile) {
+        cout << "Could not open LineUp.txt\n";
+        return 1;
     }
 
-    cout << "Enter the average daily increase (as %): ";
-    cin >> dailyIncrease;
-    while (dailyIncrease < 0) {
-        cout << "Invalid. Enter a positive number: ";
-        cin >> dailyIncrease;
+    string name, first, last;
+    int count = 0;
+
+    inputFile >> name;
+    if (!inputFile) {
+        cout << "No names found.\n";
+        return 1;
     }
 
-    cout << "Enter number of days they will multiply: ";
-    cin >> days;
-    while (days < 1) {
-        cout << "Invalid. Enter 1 or more: ";
-        cin >> days;
+    first = last = name;
+    count = 1;
+
+    while (inputFile >> name) {
+        count++;
+        if (name < first) first = name;
+        if (name > last) last = name;
     }
 
-    cout << "\nDay\tPopulation\n";
-    cout << "-----------------\n";
+    inputFile.close();
 
-    double population = startOrganisms;
-    for (int i = 1; i <= days; i++) {
-        cout << i << "\t" << population << endl;
-        population += (population * dailyIncrease / 100);
-    }
+    cout << "Number of students: " << count << endl;
+    cout << "First in line: " << first << endl;
+    cout << "Last in line: " << last << endl;
 
     return 0;
 }

@@ -1,20 +1,38 @@
-// Chapter5programming project.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+int main() {
+    double startOrganisms, dailyIncrease, days;
+
+    cout << "Enter the starting number of organisms (min 2): ";
+    cin >> startOrganisms;
+    while (startOrganisms < 2) {
+        cout << "Invalid. Enter 2 or more: ";
+        cin >> startOrganisms;
+    }
+
+    cout << "Enter the average daily increase (as %): ";
+    cin >> dailyIncrease;
+    while (dailyIncrease < 0) {
+        cout << "Invalid. Enter a positive number: ";
+        cin >> dailyIncrease;
+    }
+
+    cout << "Enter number of days they will multiply: ";
+    cin >> days;
+    while (days < 1) {
+        cout << "Invalid. Enter 1 or more: ";
+        cin >> days;
+    }
+
+    cout << "\nDay\tPopulation\n";
+    cout << "-----------------\n";
+
+    double population = startOrganisms;
+    for (int i = 1; i <= days; i++) {
+        cout << i << "\t" << population << endl;
+        population += (population * dailyIncrease / 100);
+    }
+
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
